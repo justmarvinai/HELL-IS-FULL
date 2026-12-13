@@ -31,3 +31,14 @@
 - Added two arrival lanes, collision and bank stamps, a processing cycle with one settlement, the hinged plate, timed feeder, five test purchases, last receipt, quota gate and local autosave.
 - Adjusted the powered return duration after the first physics check showed the spring bonus cancelled by lost airtime. Standard powered banks now pay 17 CR against 15 CR for a normal bank.
 - Moved the private preview to port 4174 to keep test origins separate. Retained the original foundation tests and added simulation and browser checks for the new loop.
+
+### Design revision 2 · documentation only
+
+- The owner asked for development to continue, with the freedom to change anything, and for a true 3D incremental game that feels similar to Can 'Em All without copying it. This pass changes no code: no source, dependency or build changes.
+- Redesigned the core loop as The Floor. Souls fall through hatches and roam. The player bonks, grabs, carries and launches them into the Payroll Press, which turns each soul into a Form to file at Accounts Receivable. The HELL IS FULL sign adds capacity pressure. Machines install into curated sockets and lanes, purchases happen on the floor, and eight movement reasons are designed in.
+- Rewrote game design, economy (D1 price sheet), skill tree (108 nodes for the floor, keeping P1A and C1A), technical design (current code map, dependency refresh, module layout, simulation tiers, level format, budgets, save v2), art direction, asset manifest, roadmap (new Phase 2D–2G), production plan, QA (revision 2 checks, floor-flow session) and hosting (privacy status, workflow).
+- Added the [decision log](DECISIONS.md) with DEC-001 to DEC-013, and sections 4–5 of [owner decisions](OWNER_DECISIONS.md).
+- Moved all documents into `docs/`. Earlier versions stay in Git history under the old root paths. `USER_QUESTIONS.md` became `OWNER_DECISIONS.md`, and the brief became `MASTER_PROMPT.md` with unchanged content.
+- Added `CLAUDE.md` as the agent guide, a short `AGENTS.md` pointer, project permissions in `.claude/settings.json`, and the `verify` and `phase-handoff` skills.
+- Reproduced build `922d9a5a5a47a48d` byte for byte on Linux, with 10 of 10 tests passing. The browser scenario did not finish within 300 s under software rendering. See [QA](QA_REPORT.md).
+- Found the GitHub repository public. Committed locally on the session branch without pushing, pending the owner's decision.

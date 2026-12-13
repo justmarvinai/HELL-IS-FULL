@@ -2,38 +2,41 @@
 
 *Eternal suffering. Limited capacity.*
 
-First-person industrial comedy for desktop browsers. Launch a rubbery little soul through a badly run factory. Turn one good bank shot into an automated department. Acquire Heaven and find out what happened to your pay rise.
+A first-person 3D incremental factory game for desktop browsers. You are the newest intern at Hell Incorporated, and souls are falling in faster than anyone can process them. Bonk them, carry or launch them into the Payroll Press, and file the paperwork that comes out for Credits. Grow a cramped processing floor into a department that runs itself, then take the freight lift down. Eventually, Hell acquires Heaven.
 
-**Phase 2 · Owner testing.** The private build contains the first playable Employee Processing chamber. Version **0.0.1** remains reserved for the complete game. This checkpoint ends at the freight gate. You can continue playing the same chamber after filing the contract.
+## Status · 13 December 2026
 
-## Try a shift
+- **Design:** revision 2, The Floor, an explorable factory floor where moving around is the game. See [game design](docs/GAME_DESIGN.md). It is documented and awaits the owner's review.
+- **Build:** the Phase 2 chamber prototype, build `922d9a5a5a47a48d`. It exercises the engine foundations (renderers, physics, input, saving and offline play) with the earlier fixed-chamber design. The floor rebuild starts with Phase 2D once the owner authorizes it.
+- **Delivery:** private development of a static build that fits Vercel Free Hobby, then a standalone Electron release on Steam. Version **0.0.1** is the complete game.
+- The current checkpoint and next steps are in [docs/PROGRESS.md](docs/PROGRESS.md).
 
-Open [Employee Processing](http://127.0.0.1:4174/) in a desktop browser. If the server has stopped, run `npm.cmd run preview` from the project directory in PowerShell. Keep that window open during online testing. Ctrl+C stops the preview. Phase 2 uses port 4174 to keep its offline files separate from the previous test.
+## Try the Phase 2 prototype
 
-1. Click **Clock in**. Wait for the mint soul. A left click from the starting view should send it into the press for **10 Credits**. Hold and release when the meter turns green for a better slip.
-2. Hold the right button and click the left button for a guided bank. For free aim, start a charge near a soul, turn and release. A miss returns the soul without paying. Try catching a moving soul with **E**, then click to throw it.
-3. At **60 Credits** press **Tab** to buy the return plate. Resume and bank again to see the spring stamp. Walk to the left panel and use **E** to change the return arc. Walk to the desk on the right and use **E** for upgrades.
-4. Save **160 more Credits** for the clock feeder. Every six active seconds it tries to send the center soul through the plate. Grab one before launch to intervene. **F** starts or stops future launches. Try the second intake, clean bank seal and charge ratchet.
-5. File one manual bank and earn **1,200 gross Credits** to open the freight gate behind you. Purchases leave the gross quota intact. Press **Esc** for the last slip. Reload, select **Continue** and check the balance and installed machinery.
+Build and start the preview as described below, then open http://127.0.0.1:4174/ in a desktop browser. Keep the preview running while you play online.
+
+1. Click **Clock in** and wait for the mint soul. A left click from the starting view sends it into the press for **10 Credits**. Hold and release while the meter is green for a better slip.
+2. Hold the right button and click the left button for a guided bank shot. A miss returns the soul without paying. Catch a moving soul with **E**, then click to throw it.
+3. At **60 Credits** press **Tab** to buy the return plate. Use **E** at the left panel to change the return arc, and at the desk on the right for upgrades.
+4. **160 more Credits** buy the clock feeder, which launches the center soul every six active seconds. **F** toggles it.
+5. File one manual bank and earn **1,200 gross Credits** to open the freight gate. Press **Esc** for the last slip. Reload and choose **Continue** to check the save.
 
 | Input | Action |
 | --- | --- |
-| Mouse or arrows | Look around. Adjust mouse sensitivity in the pause menu |
+| Mouse or arrow keys | Look around. Sensitivity is in the pause menu |
 | WASD, Shift, Space | Walk, sprint, hop |
 | Left click or hold | Strike, charge and release, or throw a held soul |
 | Right held + left click | Assisted bank off the left panel |
-| E | Grab, catch, set down or operate a nearby station |
+| E | Grab, catch, set down or use a station |
 | R | Recall loose souls and return to the opening view |
-| Tab, F | Open upgrades, toggle the purchased feeder |
+| Tab, F | Upgrades, toggle the feeder |
 | M, Esc | Mute, pause. Click Resume to capture the pointer again |
 
-**Save and offline play.** Progress saves locally after payouts, purchases, station changes, pause and at 15-second intervals during play. Use one tab per browser profile. Closing mid-flight restores the last committed book with fresh arrivals. Unsettled stamps and held inputs are discarded. No income accrues while paused or closed. A session-only warning indicates that progress cannot be saved. The Phase 1 counter is separate.
-
-On the title screen click **Install offline**. Wait for **Offline ready**, close the tab, stop the server and reopen the same URL. Reconnect and use **Repair offline** if offered. Close all tabs for this origin to activate a waiting update. Clearing site data removes both cache and payroll. To test from zero without disturbing an existing shift, use a fresh browser profile. Compare [forced WebGL 2](http://127.0.0.1:4174/?renderer=webgl) on the same origin.
+**Saving and offline play.** Progress saves locally after payouts, purchases, station changes, pausing and every 15 seconds. Use one tab per browser profile. Nothing accrues while paused or closed. On the title screen, **Install offline** caches the game: wait for **Offline ready**, then it starts without the server. Clearing site data removes both the cache and the save. To start from zero, use a fresh browser profile. [Forced WebGL 2](http://127.0.0.1:4174/?renderer=webgl) runs on the same origin.
 
 ## Build from source
 
-Tested with Windows, Node 22.23.3 and npm 10.9.9. Use Node 22.18+ with native TypeScript stripping for the tests. Starting in the repository root, run these in order.
+You need Node 22.18 or later and npm. From the repository root in Windows PowerShell:
 
 ```powershell
 npm.cmd ci --ignore-scripts --no-audit --no-fund
@@ -42,29 +45,30 @@ npm.cmd run build
 npm.cmd run preview
 ```
 
-`npm.cmd run dev` starts Vite on a separate local origin without offline installation. Production output is in `dist/`, including software and font notices. Serve it over localhost or HTTPS. Opening the HTML directly will not work. No deployment is required.
+On macOS or Linux, type `npm` instead of `npm.cmd`.
+- `npm run dev` starts Vite on a separate local origin without offline installation.
+- The production output in `dist/` includes software and font notices. Serve it over localhost or HTTPS. Opening the HTML file directly does not work.
+- After a build, `npm run test:browser -- chrome` or `-- msedge` runs the scripted browser scenario with a fresh profile. `node tests/firefox.mjs` and `node tests/recovery.mjs` are extra checks.
+- Captures and browser profiles go to the ignored `.artifacts/` folder. [QA](docs/QA_REPORT.md) records what was measured.
 
-After building, `npm.cmd run test:browser -- chrome` and `npm.cmd run test:browser -- msedge` use installed browsers and new local profiles. Additional checks are `node tests/firefox.mjs` and `node tests/recovery.mjs`. They run local test servers on temporary ports. Captures and browser profiles stay in ignored `.artifacts/`. See [QA](QA_REPORT.md) for what was measured.
+## Documentation
 
-## Start here
+Coding agents start with [CLAUDE.md](CLAUDE.md).
 
-1. Read [PROGRESS.md](PROGRESS.md) for the current authorization, facts and next action.
-2. Read the [owner's decisions](USER_QUESTIONS.md). Stop after every phase for owner testing and await explicit permission to continue. Generate original assets in the project without Blender, Unity or similar software.
-3. Follow [ROADMAP.md](ROADMAP.md) for phase outcomes and [PRODUCTION_PLAN.md](PRODUCTION_PLAN.md) for the work order, risks and handoff rules.
-4. Use the brief for requirements. In a conflict, follow the owner's latest instructions. Preserve the original file. Record intentional changes and their reasons.
-
-## Working references
-
-| If the question is about… | Read |
+| Question | Read |
 | --- | --- |
-| The first minute, tools, machines, characters, rooms or finale | [Game design](GAME_DESIGN.md) |
-| The palette, sound, animation or visual quality bar | [Art direction](ART_DIRECTION.md) |
-| What needs to be built and how to track it | [Asset manifest](ASSET_MANIFEST.md) |
-| Rewards, pacing, repeatable progression or simulation | [Economy](ECONOMY_DESIGN.md) |
-| What each of the 108 proposed finite upgrades does | [Skill tree](SKILL_TREE.md) |
-| Physics, rendering, browser storage and offline updates | [Technical design](TECHNICAL_DESIGN.md) |
-| Free Hobby eligibility, build budgets and release checks | [Hosting plan](VERCEL_HOBBY.md) |
-| What has actually passed and what evidence is missing | [QA report](QA_REPORT.md) |
-| What changed in each iteration | [Changelog](CHANGELOG.md) |
-
-Develop privately in English. Every playable milestone must fit Vercel Free Hobby as a self-contained static build. The full 0.0.1 browser game includes the ending and endless mode. The planned commercial release will run as a standalone Electron game on Steam, independent of Vercel.
+| Current status, authorized scope and next task | [Progress](docs/PROGRESS.md) |
+| The owner's decisions and open questions | [Owner decisions](docs/OWNER_DECISIONS.md) |
+| Why the project is the way it is | [Decision log](docs/DECISIONS.md) |
+| Mechanics, souls, tools, machines, departments and the finale | [Game design](docs/GAME_DESIGN.md) |
+| Prices, pacing and currencies | [Economy](docs/ECONOMY_DESIGN.md) |
+| The 108-node Development Board | [Skill tree](docs/SKILL_TREE.md) |
+| Look, sound and animation | [Art direction](docs/ART_DIRECTION.md) |
+| What must be built and its status | [Asset manifest](docs/ASSET_MANIFEST.md) |
+| Architecture, physics, rendering and saving | [Technical design](docs/TECHNICAL_DESIGN.md) |
+| Free Hobby limits, privacy and budgets | [Hosting](docs/VERCEL_HOBBY.md) |
+| Phases and exit criteria | [Roadmap](docs/ROADMAP.md) |
+| Work queue, risks and handoff rules | [Production plan](docs/PRODUCTION_PLAN.md) |
+| Test evidence and the acceptance register | [QA report](docs/QA_REPORT.md) |
+| What changed in each iteration | [Changelog](docs/CHANGELOG.md) |
+| The original brief, kept unchanged | [Master prompt](docs/MASTER_PROMPT.md) |
