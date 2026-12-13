@@ -4,19 +4,19 @@
 
 ## Status on 13 December 2026
 
-- **The GitHub repository `justmarvinai/hell-is-full` is public.** The GitHub API reported `private: false` for this personal-account repository, with the Phase 1 and docs commits on `main`. This conflicts with fully private development. The owner should switch it to private (repository Settings → General → Danger Zone → Change visibility) before more work is pushed or Vercel is connected. A private repository on a personal account works with Hobby's Git integration.
+- **The GitHub repository `justmarvinai/hell-is-full` is public, and the owner has confirmed it may stay public.** Privacy applies to deployments, test builds, saves and captures. Prefer deploying the validated `dist/` output over connecting the repository.
 - **Deployment protection needs a dashboard check.** A [Vercel changelog entry](https://vercel.com/changelog/protect-production-deployments-for-free-on-every-plan) reports that production deployments can now be protected on every plan, while parts of the documentation still describe All Deployments as a paid option. Confirm what the project's Deployment Protection settings actually offer before uploading game content. If All Deployments is not offered, never create a production deployment: deploy previews only and verify signed-out access to each preview URL.
 - No Vercel project, deployment or upload exists. All evidence so far is local.
 
 ## Private development only
 
-The [owner's decision](OWNER_DECISIONS.md) is to keep development fully private, use Free Hobby during development and retire Vercel hosting before selling the standalone Electron game on Steam. No public browser release is planned.
+The [owner's decision](OWNER_DECISIONS.md) is to keep development fully private, use Free Hobby during development and retire Vercel hosting before selling the standalone Electron game on Steam. No public browser release is planned. The source repository may be public (owner decision, 13 December 2026).
 
 [Vercel Terms §4](https://vercel.com/legal/terms) limit Hobby to personal or non-commercial use. Private access controls do not establish eligibility for development of a future paid game. Verify the applicable terms before deployment. Continue local static development independently. Do not switch to paid services.
 
 ### Privacy checks before uploading game content
 
-1. Verify repository visibility before any remote push or connection. It was public on 13 December 2026. Keep sources, development artifacts, captures and saves private. Prefer uploading only the validated static output.
+1. The source repository may be public. Keep deployments, development artifacts, captures and saves private, and never commit them. Prefer uploading only the validated static output.
 2. Enable [Vercel Authentication](https://vercel.com/docs/deployment-protection/methods-to-protect-deployments/vercel-authentication) with [All Deployments](https://vercel.com/docs/deployment-protection) if the dashboard offers it. Standard Protection leaves production domains open, so without All Deployments use preview deployments only. Restrict access to the owner and avoid public share links and protection exceptions.
 3. Use a harmless test page first. From a signed-out, clean browser verify that preview, generated and production URLs and direct asset requests cannot return game content. Confirm authorized access works. Recheck after domain or protection changes.
 4. Review the team's model-training setting before uploading proprietary content. [Vercel Terms §3](https://vercel.com/legal/terms) describe the Hobby opt-out. Use the private configuration and keep uploads minimal.

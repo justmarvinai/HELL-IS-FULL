@@ -9,7 +9,7 @@ A first-person 3D incremental factory game for desktop browsers, built with Type
 These come from the owner ([docs/OWNER_DECISIONS.md](docs/OWNER_DECISIONS.md)). The owner's latest instruction overrides anything in this file.
 
 1. **Phase gate.** Work only inside the phase the owner has explicitly authorized. PROGRESS.md names it. After each phase, stop, hand over a testable build with instructions, and wait. Test feedback alone does not authorize the next phase.
-2. **Keep it private.** The repository, deployments, captures and saves stay private. Before any push or Vercel action, check that `gh api repos/justmarvinai/hell-is-full --jq .private` prints `true`, or that the owner approved pushing anyway.
+2. **Private builds, public source allowed.** By owner decision (13 December 2026) the GitHub repository may stay public. Deployments, test builds, saves and captures stay private, and no public release is planned.
 3. **Static on Vercel Free Hobby.** No serverless functions, middleware, accounts, remote databases, analytics or runtime CDN requests. Everything ships inside `dist/`. Read [docs/VERCEL_HOBBY.md](docs/VERCEL_HOBBY.md) before any upload.
 4. **Original assets from project code.** Meshes, textures, animation, UI art, music and sound come from generators in this repository. No Blender, Unity or similar suites, asset packs or remote generation services.
 5. **English only** for 0.0.1. Keep player-facing text in content tables so it stays replaceable.
@@ -103,6 +103,6 @@ Use Node 22.18 or later, because the tests rely on native TypeScript stripping. 
 
 ## Git
 
-- Work on the branch named for the session. Never push to `main` without the owner's approval.
+- Work on the branch named for the session and push it when work is committed. Never push to `main` without the owner's approval.
 - Keep `dist/`, `.artifacts/`, `.vercel/`, `.env*` and logs out of Git. `.gitignore` covers them.
 - One task per commit where practical, with a message that names the task ID, for example `2D.1: upgrade three to 0.187`.

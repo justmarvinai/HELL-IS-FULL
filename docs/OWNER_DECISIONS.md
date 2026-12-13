@@ -6,7 +6,7 @@
 
 The owner intends to keep the project fully private through completion. Vercel Free Hobby is the development target. The owner plans to sell the finished game on Steam as a standalone Electron application and discontinue Vercel hosting before commercial release.
 
-The owner considers private development suitable for Hobby. The [hosting plan](VERCEL_HOBBY.md) tracks provider terms and privacy checks separately. Keep the build locally runnable throughout development.
+On 13 December 2026 the owner clarified that the source repository may stay public. Private development covers builds, deployments, saves and captures, and means no public release. The owner considers private development suitable for Hobby. The [hosting plan](VERCEL_HOBBY.md) tracks provider terms and privacy checks separately. Keep the build locally runnable throughout development.
 
 ## 2. Phase review and asset creation
 
@@ -33,10 +33,10 @@ The owner handed the project over from an earlier assistant and asked for develo
 
 ## 5. Open questions for the owner
 
-| # | Question | Why it matters | Recommendation |
+| # | Question | Why it matters | Recommendation or answer |
 | --- | --- | --- | --- |
-| Q-01 | Make the GitHub repository private? | It was public on 13 December 2026, which conflicts with §1 | Make it private before any further push or Vercel connection |
-| Q-02 | Push the revision 2 documentation commit now or after Q-01? | The commit exists only in the cloud session until pushed | Push right after the repository is private |
+| Q-01 | Make the GitHub repository private? | It was public on 13 December 2026 | **Answered 13 December 2026: no.** The repository may stay public |
+| Q-02 | Push the revision 2 documentation commit? | It existed only in the cloud session | **Answered 13 December 2026: push.** Pushed to branch `claude/brave-fermat-bxkkrb` |
 | Q-03 | Approve revision 2 as the direction? | Roaming souls, Forms filed at a window, the capacity sign, curated machine sockets and three upgrade surfaces replace the chamber loop | Approve, then judge the 2E build in play |
 | Q-04 | Authorize which work next? | Phase rules require explicit permission | Authorize 2D–2E together: the dependency refresh and rebuild, then the manual loop on the floor, with a stop for testing after 2E |
 

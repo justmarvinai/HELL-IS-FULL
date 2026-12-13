@@ -7,10 +7,9 @@
 - **No code work is authorized.** Phase 2 was authorized through 2C, which is complete. The owner's 13 December instruction asked for a documentation-only pass, which this checkpoint delivers. Phases 2D–2G rebuild the game as The Floor and each needs explicit authorization. The recommendation is to authorize 2D–2E first. See the [roadmap](ROADMAP.md).
 - **The runnable build is still the Phase 2 chamber**, build `922d9a5a5a47a48d`. No source file changed in this pass. It shows the engine, physics, saving and offline foundations, not the new design. The [README](../README.md) explains how to run it.
 - **Owner actions** from [owner decisions](OWNER_DECISIONS.md) §5:
-  1. Q-01: make the GitHub repository private.
-  2. Q-02: decide when to push this pass.
-  3. Q-03: approve revision 2.
-  4. Q-04: authorize 2D–2E.
+  1. Q-03: approve revision 2.
+  2. Q-04: authorize 2D–2E.
+- **Repository.** It stays public by owner decision. This pass is pushed to branch `claude/brave-fermat-bxkkrb`. Merging it into `main` is the owner's call.
 - **Next task once authorized: 2D.1**, the dependency refresh spike (three 0.169 → 0.187, Rapier 0.14 → 0.21). See the [production plan](PRODUCTION_PLAN.md).
 
 ## What this pass changed
@@ -21,7 +20,6 @@
 
 ## Known risks
 
-- **The GitHub repository was public** on 13 December 2026. Its `main` branch exposes the full Phase 2 source and the design documents (the commit labelled "Phase 1", `328db33`, already contains the Phase 2 code). This pass is committed on branch `claude/brave-fermat-bxkkrb` and has not been pushed.
 - **Dependencies are far behind:** three r169 against r187, and Rapier 0.14 against 0.21. Task 2D.1 upgrades them before any new rendering code.
 - **Deployment protection on Hobby** must be confirmed in the Vercel dashboard before any upload. See [hosting](VERCEL_HOBBY.md).
 

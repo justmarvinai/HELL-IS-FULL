@@ -20,5 +20,5 @@ The owner tests every phase before the next one starts. A handoff ends the work:
    - the commands for Windows PowerShell (`npm.cmd ci`, `npm.cmd run build`, `npm.cmd run preview`) and the URL
    - what to try in the first minutes, the controls and what is new
    - known issues, and which feedback is most useful
-5. **Commit** with a message such as `Phase 2E handoff: <summary>`. Push only if the repository is private or the owner has approved pushing (rule 2 in `CLAUDE.md`).
+5. **Commit and push** to the session branch, with a message such as `Phase 2E handoff: <summary>`. Never push to `main` without the owner's approval.
 6. **Stop and report.** Say what was delivered, how to test it, the known issues and the recommended next phase. End with a question asking the owner to authorize it. Do not start the next phase.

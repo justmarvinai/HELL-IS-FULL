@@ -41,4 +41,4 @@
 - Moved all documents into `docs/`. Earlier versions stay in Git history under the old root paths. `USER_QUESTIONS.md` became `OWNER_DECISIONS.md`, and the brief became `MASTER_PROMPT.md` with unchanged content.
 - Added `CLAUDE.md` as the agent guide, a short `AGENTS.md` pointer, project permissions in `.claude/settings.json`, and the `verify` and `phase-handoff` skills.
 - Reproduced build `922d9a5a5a47a48d` byte for byte on Linux, with 10 of 10 tests passing. The browser scenario did not finish within 300 s under software rendering. See [QA](QA_REPORT.md).
-- Found the GitHub repository public. Committed locally on the session branch without pushing, pending the owner's decision.
+- Found the GitHub repository public. The owner confirmed it may stay public, and the pass was pushed to the session branch.

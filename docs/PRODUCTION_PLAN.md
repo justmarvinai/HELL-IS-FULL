@@ -80,7 +80,7 @@ D1 sets the quality bar, D2 tests extension, D3–D4 prove travel and staff auto
 
 | Risk | Early signal | Response |
 | --- | --- | --- |
-| Private work exposed | The repository is public (it was on 13 Dec 2026), or a deployment is reachable while signed out | Make the repository private before pushing more work. Follow the [privacy checks](VERCEL_HOBBY.md) |
+| Private builds exposed | A deployment, test build or save is reachable while signed out | Follow the [privacy checks](VERCEL_HOBBY.md). The source repository may be public by owner decision |
 | Hauling feels like a chore | Testers sigh at the third Form trip | Pull the first chute earlier and make stacks and launches more fun. Never lengthen manual phases to pad time |
 | Bigger spaces get confusing | Testers cannot find the window or the requisitions | Signage, floor lanes, the waypoint and the clipboard map. Shrink D1 if needed |
 | Crowds cost too much | Frame time grows with loose souls | Tiers, instanced crowds, staggered AI, capacity caps by preset |
