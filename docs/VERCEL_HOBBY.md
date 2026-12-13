@@ -1,20 +1,30 @@
 # Vercel Hobby • Development and delivery constraints
 
-**Mandatory target at every playable milestone.** The whole browser game must fit a static deployment on the free Hobby plan, including the final department and endless mode. No live project was connected or tested during planning.
+**Mandatory target at every playable milestone.** The whole browser game must fit a static deployment on the free Hobby plan, including the final department and endless mode. Revision 2 changes nothing here: the larger floor and soul crowds must fit the same budgets. No live project has been connected or tested.
+
+## Status on 13 December 2026
+
+- **The GitHub repository `justmarvinai/hell-is-full` is public, and the owner has confirmed it may stay public.** Privacy applies to deployments, test builds, saves and captures. Prefer deploying the validated `dist/` output over connecting the repository.
+- **Deployment protection needs a dashboard check.** A [Vercel changelog entry](https://vercel.com/changelog/protect-production-deployments-for-free-on-every-plan) reports that production deployments can now be protected on every plan, while parts of the documentation still describe All Deployments as a paid option. Confirm what the project's Deployment Protection settings actually offer before uploading game content. If All Deployments is not offered, never create a production deployment: deploy previews only and verify signed-out access to each preview URL.
+- No Vercel project, deployment or upload exists. All evidence so far is local.
 
 ## Private development only
 
-The [owner's decision](USER_QUESTIONS.md) is to keep development fully private, use Free Hobby during development and retire Vercel hosting before selling the standalone Electron game on Steam. No public browser release is planned.
+The [owner's decision](OWNER_DECISIONS.md) is to keep development fully private, use Free Hobby during development and retire Vercel hosting before selling the standalone Electron game on Steam. No public browser release is planned. The source repository may be public (owner decision, 13 December 2026).
 
 [Vercel Terms §4](https://vercel.com/legal/terms) limit Hobby to personal or non-commercial use. Private access controls do not establish eligibility for development of a future paid game. Verify the applicable terms before deployment. Continue local static development independently. Do not switch to paid services.
 
 ### Privacy checks before uploading game content
 
-1. Verify repository visibility before any remote push or connection. Keep sources, development artifacts, captures and saves private. Prefer uploading only the validated static output.
-2. Enable [Vercel Authentication](https://vercel.com/docs/deployment-protection/methods-to-protect-deployments/vercel-authentication) with [All Deployments](https://vercel.com/docs/deployment-protection). Standard Protection leaves production domains open. Restrict access to the owner and avoid public share links and protection exceptions.
+1. The source repository may be public. Keep deployments, development artifacts, captures and saves private, and never commit them. Prefer uploading only the validated static output.
+2. Enable [Vercel Authentication](https://vercel.com/docs/deployment-protection/methods-to-protect-deployments/vercel-authentication) with [All Deployments](https://vercel.com/docs/deployment-protection) if the dashboard offers it. Standard Protection leaves production domains open, so without All Deployments use preview deployments only. Restrict access to the owner and avoid public share links and protection exceptions.
 3. Use a harmless test page first. From a signed-out, clean browser verify that preview, generated and production URLs and direct asset requests cannot return game content. Confirm authorized access works. Recheck after domain or protection changes.
 4. Review the team's model-training setting before uploading proprietary content. [Vercel Terms §3](https://vercel.com/legal/terms) describe the Hobby opt-out. Use the private configuration and keep uploads minimal.
 5. Test offline play on a trusted device. Previously cached files can survive a hosting shutdown. Export required saves and verify standalone play before retiring hosting.
+
+## Development workflow on Hobby
+
+Day-to-day work never touches Vercel. Iterate with `npm run dev`, check offline behavior and budgets with `npm run build` and `npm run preview`, and keep `dist/` as the portable candidate. A private deployment is optional and happens at phase handoffs, for testing on other devices. A few deployments per phase stays far below the daily deployment limit. `scripts/pack.mjs` fails the build when the output breaks the local budget, so the budget check runs on every build.
 
 ## Delivery model
 
