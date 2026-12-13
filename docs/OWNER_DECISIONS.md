@@ -1,6 +1,6 @@
 # HELL IS FULL • Owner decisions
 
-**Updated 13 December 2026.** Sections 1–3 record the owner's answers from the original planning sessions. Section 4 records the instruction that started design revision 2. Section 5 lists questions only the owner can answer. The owner's latest instruction always wins.
+**Updated 13 December 2026.** Sections 1–3 record the owner's answers from the original planning sessions. Section 4 records the instruction that started design revision 2. Section 5 lists the owner questions and their answers. Section 6 records the authorization for Phase 2D–2E. The owner's latest instruction always wins.
 
 ## 1. Private development and commercial distribution
 
@@ -37,7 +37,15 @@ The owner handed the project over from an earlier assistant and asked for develo
 | --- | --- | --- | --- |
 | Q-01 | Make the GitHub repository private? | It was public on 13 December 2026 | **Answered 13 December 2026: no.** The repository may stay public |
 | Q-02 | Push the revision 2 documentation commit? | It existed only in the cloud session | **Answered 13 December 2026: push.** Pushed to branch `claude/brave-fermat-bxkkrb` |
-| Q-03 | Approve revision 2 as the direction? | Roaming souls, Forms filed at a window, the capacity sign, curated machine sockets and three upgrade surfaces replace the chamber loop | Approve, then judge the 2E build in play |
-| Q-04 | Authorize which work next? | Phase rules require explicit permission | Authorize 2D–2E together: the dependency refresh and rebuild, then the manual loop on the floor, with a stop for testing after 2E |
+| Q-03 | Approve revision 2 as the direction? | Roaming souls, Forms filed at a window, the capacity sign, curated machine sockets and three upgrade surfaces replace the chamber loop | **Answered 13 December 2026: approved** (recommended default) |
+| Q-04 | Authorize which work next? | Phase rules require explicit permission | **Answered 13 December 2026: 2D–2E authorized**, with a stop for owner playtesting after 2E |
+
+## 6. Authorization · 13 December 2026
+
+The owner asked to continue development as planned, with a break for playtesting after each milestone, and to use the recommended default for every open question.
+
+- **Authorized:** Phase 2D (rebuild the base) and Phase 2E (the manual loop on the floor).
+- **Stop:** after 2E, with a playable build and test instructions. 2F–2G need a new instruction.
+- **Open questions:** take the recommended default and record it in the [decision log](DECISIONS.md).
 
 See the [roadmap](ROADMAP.md) for milestones and [progress](PROGRESS.md) for the current implementation state.

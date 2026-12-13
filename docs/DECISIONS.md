@@ -6,11 +6,11 @@ Why the project is the way it is. Add one entry for every decision that changes 
 
 | ID | Decision | Status |
 | --- | --- | --- |
-| DEC-001 | Pivot from the fixed chamber to The Floor | Adopted, owner review pending (Q-03) |
-| DEC-002 | Souls roam, become Forms and are filed at Accounts Receivable | Adopted, owner review pending |
-| DEC-003 | Capacity is the pressure: HELL IS FULL | Adopted, owner review pending |
+| DEC-001 | Pivot from the fixed chamber to The Floor | Accepted by the owner (Q-03) |
+| DEC-002 | Souls roam, become Forms and are filed at Accounts Receivable | Accepted by the owner |
+| DEC-003 | Capacity is the pressure: HELL IS FULL | Accepted by the owner |
 | DEC-004 | Curated sockets and lanes instead of free building | Adopted, revisit after the 2F playtest |
-| DEC-005 | Three upgrade surfaces | Adopted, owner review pending |
+| DEC-005 | Three upgrade surfaces | Accepted by the owner |
 | DEC-006 | Refresh dependencies before new code | Adopted |
 | DEC-007 | Project-owned text level format | Adopted |
 | DEC-008 | Deterministic simulation separate from presentation | Adopted |

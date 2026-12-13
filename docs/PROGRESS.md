@@ -1,16 +1,13 @@
 # HELL IS FULL • Current checkpoint
 
-**13 December 2026 · Design revision 2, documentation only · Waiting for the owner.**
+**13 December 2026 · Phase 2D–2E authorized · In progress.**
 
 ## Read this first
 
-- **No code work is authorized.** Phase 2 was authorized through 2C, which is complete. The owner's 13 December instruction asked for a documentation-only pass, which this checkpoint delivers. Phases 2D–2G rebuild the game as The Floor and each needs explicit authorization. The recommendation is to authorize 2D–2E first. See the [roadmap](ROADMAP.md).
+- **Authorized: Phase 2D–2E**, approved by the owner on 13 December 2026 ([owner decisions](OWNER_DECISIONS.md) §6). **Stop after 2E** with a playable build for owner playtesting. 2F–2G need a new instruction. Open design questions take the recommended default. See the [roadmap](ROADMAP.md).
 - **The runnable build is still the Phase 2 chamber**, build `922d9a5a5a47a48d`. No source file changed in this pass. It shows the engine, physics, saving and offline foundations, not the new design. The [README](../README.md) explains how to run it.
-- **Owner actions** from [owner decisions](OWNER_DECISIONS.md) §5:
-  1. Q-03: approve revision 2.
-  2. Q-04: authorize 2D–2E.
 - **Repository.** It stays public by owner decision. This pass is pushed to branch `claude/brave-fermat-bxkkrb`. Merging it into `main` is the owner's call.
-- **Next task once authorized: 2D.1**, the dependency refresh spike (three 0.169 → 0.187, Rapier 0.14 → 0.21). See the [production plan](PRODUCTION_PLAN.md).
+- **Current task: 2D.1**, the dependency refresh spike (three 0.169 → 0.187, Rapier 0.14 → 0.21). See the [production plan](PRODUCTION_PLAN.md).
 
 ## What this pass changed
 
@@ -35,8 +32,9 @@
 | --- | --- | --- |
 | 1A–1C plan, runtime and static feasibility | Complete locally | Private hosting checks when a deployment exists |
 | 2A–2C chamber prototype | Complete locally. Design superseded by revision 2 | Its systems carry over in 2D–2E |
-| Revision 2 design | Documented, owner review pending | Owner approval, then the 2E playtest |
-| 2D–2G floor rebuild | Not authorized | Owner authorization |
+| Revision 2 design | Approved by the owner | The 2E playtest |
+| 2D–2E floor rebuild | Authorized, in progress | 2E playtest build |
+| 2F–2G automation and validation | Not authorized | Owner instruction after the 2E playtest |
 | Phases 3–10 | Unstarted | See the roadmap |
 | Release | 0 of 36 release checks and 0 of 6 revision 2 checks closed | [QA register](QA_REPORT.md) |
 
