@@ -1,6 +1,6 @@
 # Production plan • How to carry the work forward
 
-**All ten phases are authorized.** Use [PROGRESS.md](PROGRESS.md) for the latest checkpoint and [ROADMAP.md](ROADMAP.md) for phase exits. Keep development private and generate the original art with project tools, without Blender, Unity or comparable external suites.
+**Stop for owner testing after every phase.** Continue only on explicit instruction. Use [PROGRESS.md](PROGRESS.md) for the latest checkpoint and [ROADMAP.md](ROADMAP.md) for phase exits. Keep development private and generate the original art with project tools, without Blender, Unity or comparable external suites.
 
 ## Requirements map
 

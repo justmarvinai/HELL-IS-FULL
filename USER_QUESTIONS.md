@@ -8,9 +8,9 @@ The owner intends to keep the project fully private through completion. Vercel F
 
 The owner considers private development suitable for Hobby. The [hosting plan](VERCEL_HOBBY.md) tracks provider terms and privacy checks separately. Keep the build locally runnable throughout development.
 
-## 2. Continuous development and asset creation
+## 2. Phase review and asset creation
 
-The owner explicitly authorized all work needed for continuous development across Phases 1–10. This includes coding, dependency setup, original assets, builds, testing, fixes, optimization and documentation. No routine phase-by-phase approval is required.
+After the Phase 1 handoff the owner explicitly authorized Phase 2 only. Complete 2A–C, hand over the playable chamber for testing and pause. Wait for explicit permission before continuing after every phase. This supersedes the earlier continuous authorization.
 
 Generate all art and build the supporting tools within the project. Exclude Blender, Unity and comparable external production suites. No owner-supplied assets are needed. Keep development materials private.
 

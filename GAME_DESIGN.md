@@ -2,6 +2,8 @@
 
 **Proposed design · §§2–16, 23–25.** First-person, single-player, desktop mouse and keyboard. Every action should be fun before its payout. The central question is whether to take the open shot now or risk one more stamp on the way to processing.
 
+**Phase 2 implementation.** One local shift starts at a live title and ends at a quota gate with repeat play in the chamber. The first-person test uses a single tool, two soul variants, three machine functions, five early upgrades and a text welcome. Its targeting aid, assisted bank, return arc, feeder and controls are described in [README](README.md). Current values and differences from the proposed timing are recorded in [economy](ECONOMY_DESIGN.md) and [QA](QA_REPORT.md). The full onboarding sequence, spoken PA, secrets, other rooms and release features below remain planned.
+
 ## The routing slip
 
 Each arriving soul wears a paper slip with a torn corner. Different physical events punch different shapes into it. A processor stamps the completed slip, pays once and spits a receipt into a transparent tube. At first that tube feeds a desk calculator. By the end it snakes overhead through six departments and stops at Heaven's reception desk. The same readable cause and effect connects the entire game.

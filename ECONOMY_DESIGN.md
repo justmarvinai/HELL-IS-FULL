@@ -1,6 +1,12 @@
 # Economy • Pay, power and promotion
 
-**Design hypotheses · §§5, 7, 11–15.** All numbers below are starting values for tests. No balance simulation, measured income or human playtime exists yet.
+**Design hypotheses · §§5, 7, 11–15.** Phase 2 uses the following test values. Later progression and human pacing remain unverified.
+
+## Phase 2 playable values
+
+The chamber implements a base 10 CR receipt with the multiplier and Energy formula below. Perfect timing earns the manual quarter-step. A normal assisted bank adds Bank and Air time for 15 CR. A powered bank also adds Spring for 17 CR. Charged launches can trade airtime for Overdrive. A clean-bank purchase adds Clean and Seal to qualifying manual routes. Energy accumulates for display and has no Phase 2 spending sink.
+
+After the 60 CR return plate, the board offers the 160 CR six-second clock feeder, 120 CR twin intake, 190 CR clean bank seal and 240 CR charge ratchet. The manual bank plus 1,200 gross CR contract is a test quota. The gate opens within the same chamber. Spending cannot undo that result. See the [timed test](QA_REPORT.md) for early evidence. No automatic payout is generated outside active play.
 
 ## Accounts
 

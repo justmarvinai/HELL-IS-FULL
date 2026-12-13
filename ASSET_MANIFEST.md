@@ -1,6 +1,31 @@
 # Asset manifest • Production inventory
 
-**All entries planned. Zero runtime assets produced.** IDs match [game design](GAME_DESIGN.md). Ranges reserve work. Expand to individual records as assets enter production.
+**Production entries remain planned.** IDs match [game design](GAME_DESIGN.md). Test fixtures are isolated from the final roster.
+
+## Phase 2 chamber · 922d9a5a5a47a48d
+
+| Test ID | Project sources | Integrated behavior |
+| --- | --- | --- |
+| P2-S1/S2 | `src/soul.ts`, `src/floor.ts` | Adapted the original skinned fixture with a paper slip, blue inflatable variant, moving hands, facing, contact and pressing poses |
+| P2-T1 | `src/floor.ts` | Camera-local stamped mallet with brass ends, wind-up, swing and charge stop |
+| P2-M1–3 | `src/chamber.ts`, `src/floor.ts` | Enclosed bay, aiming rings, press jaw, clock, bank panel, feeder, paired intakes, upgrade desk and quota gate |
+| P2-FX/UI | `src/floor.ts`, `index.html`, `src/style.css`, `src/main.ts` | Trajectory dots, paper flecks, live title, instructions, receipts, charge, quota, pause and five-item board |
+| P2-SFX | `src/audio.ts` | Local oscillator cues for grabs, launches, banks, collisions, recovery, press, payout and purchase |
+
+These are original internal gameplay assets. Their code shares the 38,720-byte application module. They use the existing mark and locally bundled fonts. Captures are listed in [QA](QA_REPORT.md). No hero set, final room art, production audio, individual decoded-memory audit or Phase 3 approval is claimed.
+
+## Phase 1 fixtures · 58ac76c76a30f1b6
+
+| Test ID | Project source and runtime use | Status and replacement |
+| --- | --- | --- |
+| P1-SPEC | `src/soul.ts` sweeps a custom profile, binds two bones and animates a face, hands and halo | Integrated on both backends. Replace with CHAR S1 for production |
+| P1-BAY | `src/chamber.ts` builds the room, plate, pressure door, instanced trim, sparks and canvas textures from seed 127 | Integrated. Replace with KIT and ROOM D1 |
+| P1-UI | `public/mark.svg`, `index.html`, `src/style.css` draw the test mark, controls and status display | Integrated. Review against production UI in P3 |
+| P1-TONE | `src/audio.ts` synthesizes a descending pair of notes and a pitched impact using Web Audio | Gesture unlock tested. Listening review and production SFX pending |
+
+These are project-authored fixtures generated in the browser without external art or audio files. All belong to boot. Their code shares the 18,802-byte application module. The mark is 299 bytes. Two unmodified local Latin font files total 34,200 bytes. Software and font notices ship in `dist/licenses.txt`. A 1080p diagnostics sample reported 139 draws and about 85k triangles for the combined scene. See [QA](QA_REPORT.md) for capture paths and test scope. Individual decoded memory and final art reviews remain open.
+
+## Planned production inventory
 
 | Group | Planned deliverables | First pass | Acceptance sample |
 | --- | --- | --- | --- |

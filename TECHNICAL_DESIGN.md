@@ -1,8 +1,26 @@
 # Technical design • Browser first
 
-**Proposed, pending Phase 1 validation · §§20–28.** One local simulation owns the game. Production output is a static application. Every core feature must work without a server once assets are available.
+**Phase 2 local chamber · §§20–28.** Only the first department's core loop is implemented. Full progression, accessibility and release requirements remain proposals.
 
-## Environment inventory · 13 December 2026
+## Phase 2 boundaries · 13 December 2026
+
+- `src/main.ts` owns the title, gesture, camera, charge input, prompts, pause, upgrades and automatic checkpoints. Arrow keys support aim when pointer capture is unavailable. Escape, unlock, blur, hidden tabs and menus clear movement and charge. Resuming requires a new gesture. The fixed camera survives only on the title.
+- `src/shift.ts` runs the 60 Hz chamber. Two reusable Rapier bodies cover the center and optional blue lane. Arrivals, held poses, press work, refills and returns have explicit ownership. Flights use CCD, physical floor and ceiling collisions, swept press entry and separate wall responses. A manual bank assist aims for the left panel. The powered plate changes the outgoing velocity and offers a higher arc. Idle time, camera motion and UI animation do not settle receipts.
+- A slip uses distinct stamp names. The press changes state to refill before publishing the receipt, so the same activation cannot settle twice. A failed shot clears its slip and retains its local passenger ID. The feeder only takes a ready, unreserved center soul. Stopping it leaves an existing delivery intact.
+- `src/payroll.ts` stores a versioned book with gross, energy, counts, last receipt, best stamp count, equipment, feeder state, arc and active time. Available Credits are derived from gross minus installed prices. Each write is serialized and compares revisions inside IndexedDB. A stale writer or failed validation leaves the stored record alone and displays a session-only warning. The book is separate from the historical test counter. Volatile passengers restart at intake without paying on reload.
+- `src/chamber.ts`, `src/floor.ts`, `src/soul.ts` and `src/audio.ts` present the state. The browser build shares the Phase 1 worker format and runs on a separate preview port to isolate cached files. The Phase 1 rig and store are retained as regression fixtures and excluded from the runtime entry.
+
+## Historical Phase 1 boundaries · 13 December 2026
+
+- `src/main.ts` owns the lifecycle, Escape, blur, visibility pause and diagnostics. It caps catch-up at 125 ms and resets wall time on resume. The camera stays fixed. There is no pointer lock or player controller in this phase.
+- `src/chamber.ts` and `src/soul.ts` build the same scene on Three.js r169 WebGPURenderer with automatic fallback or forced WebGL 2. Preserve class names in Vite because the r169 material library keys shader associations by constructor name. Device loss stops the test and offers reload from the saved count.
+- `src/rig.ts` initializes Rapier 0.14.0 locally. One CCD body drops onto a fixed collider at 60 Hz. A downward sweep detects a thin plane even between samples. A cycle needs both that crossing and a contact event to succeed. Render interpolation and the return to idle have no effect on the count.
+- The compatibility bundle embeds WASM and requires one physics request. The installed binary alone is 1,439,831 bytes. The entire emitted physics module is 2,060,069 bytes and about 762 kB gzipped. This fits the local boot budget. A separate WASM implementation has not been benchmarked.
+- `src/audio.ts` starts synthesis on a gesture. `src/store.ts` validates and increments the v1 test counter in an IndexedDB transaction. Invalid records abort without replacement. Failed storage leaves a session counter. This database is isolated from future game saves.
+- `scripts/pack.mjs` generates notices, a build ID and a size and SHA-256 manifest embedded in `sw.js`. `src/offline.ts` requests an explicit production install, checks readiness and offers repair. The worker verifies every cached entry before installation succeeds. A new build waits for prior clients to close before deleting old project caches. The test cache is scoped to the project's local origin.
+- Runtime libraries are Three.js (MIT) and Rapier (Apache-2.0). Anton 5.3.1 and IBM Plex Mono 5.3.2 are local Fontsource packages (SIL OFL 1.1). License texts are copied from the installed packages during the build. Vite, TypeScript, Playwright and type declarations are development dependencies. See [QA](QA_REPORT.md) for the scope of validation.
+
+## Historical pre-install inventory · 13 December 2026
 
 Windows workspace, Git 2.56.0, Node 22.23.3, npm 10.9.9 and Corepack observed. Chrome, Edge and Firefox executables found. The repository began with the master prompt and a GitHub remote, no commits, package manifest, runtime assets or tests. No project dependencies were installed. Blender, FFmpeg, gltfpack, KTX tools, Playwright and the Vercel CLI were not found on PATH during inspection. These observations do not rule out other installations.
 
